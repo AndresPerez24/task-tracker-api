@@ -1,0 +1,66 @@
+---
+description: Greenfield Rails API engineering standards.
+alwaysApply: true
+---
+
+# Task Tracker API - Cursor Rules
+
+You are editing a Ruby on Rails 7 API project with RSpec and FactoryBot.
+This is a new project: prioritize best practices, clean foundations, and maintainability.
+
+## 1) Greenfield conventions first
+- Establish clear, consistent conventions even when codebase history is minimal.
+- Prefer simple, explicit architecture that can scale without major rewrites.
+- Keep controllers thin; place business rules in models/services when complexity appears.
+- Introduce dependencies only with clear value (security, reliability, or reduced complexity).
+
+## 2) Implementation style
+- Prefer the simplest correct design that remains easy to evolve.
+- Use explicit names over clever Ruby metaprogramming.
+- Keep methods focused and small; extract units when intent becomes unclear.
+- Optimize for readability and predictable behavior over terse code.
+
+## 3) Explicit coding principles
+- Apply `SOLID` pragmatically:
+  - `S`: one reason to change per class/module.
+  - `O`: extend behavior with new objects, avoid risky edits to stable code.
+  - `L`: keep subtype behavior compatible with parent contracts.
+  - `I`: small focused interfaces; avoid "god" APIs.
+  - `D`: depend on abstractions at boundaries (services/adapters), not concrete infrastructure.
+- Enforce `DRY` for domain logic and repeated rules, but avoid premature abstraction.
+- Keep `KISS`: prefer straightforward solutions unless complexity is truly required.
+- Use `YAGNI`: do not build features, hooks, or abstractions without a present need.
+
+## 4) Rails API conventions
+- Use `ActionController::API`, RESTful routes, and strong parameters (`require` + `permit`).
+- Validate data at boundaries and domain layer; fail fast on invalid input.
+- Return consistent JSON payloads and appropriate HTTP status codes.
+- Handle expected errors explicitly; do not silently rescue unexpected exceptions.
+
+## 5) Data and transaction safety
+- Wrap related multi-write operations in `ApplicationRecord.transaction`.
+- Keep transactions short and avoid external I/O inside them.
+- Prevent N+1 queries and unnecessary full-table scans.
+- Add indexes based on concrete query patterns and access paths.
+
+## 6) Testing expectations (RSpec)
+- Add or update tests for behavior you changed.
+- Cover at least:
+  - one happy path
+  - one invalid or edge case
+- Prefer request specs for API behavior and model specs for domain validations/rules.
+- Keep specs deterministic and focused on externally observable outcomes.
+
+## 7) Change hygiene
+- Do not fabricate APIs, gems, or app modules that do not exist.
+- If requirements are ambiguous, choose the safest convention-backed approach or ask.
+- Avoid unrelated refactors unless they directly improve correctness or maintainability.
+- Never revert user-owned changes unless explicitly asked.
+
+## 8) Verification before finishing
+- Run targeted tests for touched behavior when possible.
+- For broader confidence, run:
+  - `bundle exec rspec`
+  - `bundle exec rubocop` (if configured and feasible)
+
+

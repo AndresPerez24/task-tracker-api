@@ -1,0 +1,20 @@
+---
+description: RSpec standards for greenfield API quality.
+alwaysApply: false
+globs:
+  - "app/**/*.rb"
+  - "spec/**/*.rb"
+---
+
+# Rails API Testing Rule
+
+When changing behavior in this new API project, treat tests as design contracts.
+
+- Add or update specs for all changed behavior paths.
+- For each changed endpoint/model rule, include:
+  - one success case
+  - one failure or validation case
+- Prefer request specs for API contracts (status code, JSON shape, error behavior).
+- Keep examples deterministic; avoid fragile ordering/time assumptions.
+- Use FactoryBot factories from `spec/factories` for clarity and reuse.
+- Assert externally visible outcomes (JSON, status, persistence), not internal implementation.
